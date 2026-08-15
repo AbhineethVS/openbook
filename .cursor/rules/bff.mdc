@@ -1,0 +1,14 @@
+---
+description: Future Openbook BFF — allowlist proxy and ACL
+globs: apps/web/app/api/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# BFF routes (stub — enforce when code exists)
+
+- Every user-data handler: Clerk session → Postgres ACL → allowlisted ON/tool call.
+- No generic `proxy(req.path)` to Open Notebook.
+- Unauthorized → 404; never leak whether another user’s id exists.
+- Keep ON password and tool keys in server env only.
+- Record generation jobs in Postgres; scope lists by `user_id`.
+- Contracts: `docs/API_CONVENTIONS.md`, `docs/TENANCY.md`, `docs/SECURITY.md`.

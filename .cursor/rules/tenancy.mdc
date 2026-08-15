@@ -1,0 +1,13 @@
+---
+description: Multi-user tenancy — Postgres ACL ownership gate
+alwaysApply: true
+---
+
+# Tenancy
+
+- Open Notebook has no users. Isolation = our Postgres ACL + BFF.
+- Before any ON call: authenticate Clerk `user_id`, then ACL hit for the target id.
+- List notebooks/sources from ACL (hydrate by id) — never ON global lists for user responses.
+- ACL miss → **404** (not 403).
+- Create ON object → insert ACL → compensate/delete ON object if ACL write fails.
+- Canonical: `docs/TENANCY.md`, ADR-0002.

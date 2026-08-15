@@ -1,0 +1,13 @@
+---
+description: Open Notebook is a sealed external engine
+alwaysApply: true
+---
+
+# Open Notebook boundary
+
+- ON is an external Docker dependency — do not vendor or edit its Python/Surreal/LangGraph for features.
+- When implementing integrations, treat live FastAPI `/docs` as API truth (not README lore).
+- Allowlist each ON operation in the BFF; forbid arbitrary path proxying.
+- Block user access to ON credentials and instance model-config APIs.
+- Search/ask: guilty until proven notebook-scoped; prefer owned-context flows.
+- Ops notes: `docs/RUNBOOKS/local-open-notebook.md`. ADR-0001.

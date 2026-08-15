@@ -1,0 +1,14 @@
+---
+description: Future Openbook frontend conventions (apps/web)
+globs: apps/web/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# Frontend (stub — enforce when code exists)
+
+- Next.js App Router + TypeScript; TanStack Query for server state; Zustand for UI state.
+- Call only our `/api/*` BFF routes — never Open Notebook hosts/ports from the client.
+- No secrets in `NEXT_PUBLIC_*`.
+- Prefer accessible, intentional UI; do not clone Open Notebook’s frontend.
+- Stream chat through our BFF after ACL, not via direct ON SSE URLs.
+- Stack reference: `docs/STACK.md`.

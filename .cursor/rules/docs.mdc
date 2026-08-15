@@ -1,0 +1,14 @@
+---
+description: How to edit Openbook documentation and ADRs
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# Docs
+
+- Keep architecture detail in `docs/`; keep `MASTERPLAN.md` as vision + pointers.
+- Expensive-to-reverse choices → new/updated ADR under `docs/DECISIONS/`.
+- Update `docs/DECISIONS/README.md` index when adding ADRs.
+- Cross-link TENANCY / SECURITY / API_CONVENTIONS when touching authz.
+- Prefer clear, short prose; no code unless illustrating a contract.
+- Glossary terms: add to `docs/GLOSSARY.md` when introducing new jargon.

@@ -1,0 +1,13 @@
+---
+description: Openbook core — product boundary, doc-first, no client secrets
+alwaysApply: true
+---
+
+# Openbook core
+
+- Product: custom UI/BFF around **unmodified** Open Notebook; specialized tools for outputs.
+- Truth: `docs/` + ADRs; vision in `MASTERPLAN.md`; agent bans in `AGENTS.md`.
+- Never put ON password or tool API keys in client bundles or `NEXT_PUBLIC_*`.
+- Browser talks only to our BFF — never directly to Open Notebook or SurrealDB.
+- No application code in this repo yet unless the user explicitly starts implementation; prefer docs/ADR updates.
+- Do not fork ON, scrape NotebookLM, or add pass-through ON proxies.
