@@ -1,0 +1,105 @@
+name: openbook
+
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:v2
+    command:
+      [
+        "start",
+        "--log",
+        "info",
+        "--user",
+        "${SURREAL_USER:?Set SURREAL_USER in .env}",
+        "--pass",
+        "${SURREAL_PASSWORD:?Set SURREAL_PASSWORD in .env}",
+        "rocksdb:/mydata/mydatabase.db",
+      ]
+    user: root
+    volumes:
+      - surreal_data:/mydata
+    environment:
+      SURREAL_EXPERIMENTAL_GRAPHQL: "true"
+    restart: unless-stopped
+
+  open_notebook:
+    image: lfnovo/open_notebook:v1-latest
+    environment:
+      OPEN_NOTEBOOK_ENCRYPTION_KEY: ${OPEN_NOTEBOOK_ENCRYPTION_KEY:?Set OPEN_NOTEBOOK_ENCRYPTION_KEY in .env}
+      OPEN_NOTEBOOK_PASSWORD: ${OPEN_NOTEBOOK_PASSWORD:?Set OPEN_NOTEBOOK_PASSWORD in .env}
+      SURREAL_URL: ws://surrealdb:8000/rpc
+      SURREAL_USER: ${SURREAL_USER:?Set SURREAL_USER in .env}
+      SURREAL_PASSWORD: ${SURREAL_PASSWORD:?Set SURREAL_PASSWORD in .env}
+      SURREAL_NAMESPACE: open_notebook
+      SURREAL_DATABASE: open_notebook
+    volumes:
+      - open_notebook_data:/app/data
+    depends_on:
+      - surrealdb
+    restart: unless-stopped
+
+  presenton:
+    image: ghcr.io/presenton/presenton:latest
+    environment:
+      AUTH_USERNAME: ${PRESENTON_AUTH_USERNAME:?Set PRESENTON_AUTH_USERNAME in .env}
+      AUTH_PASSWORD: ${PRESENTON_AUTH_PASSWORD:?Set PRESENTON_AUTH_PASSWORD in .env}
+      AUTH_OVERRIDE_FROM_ENV: "false"
+      CAN_CHANGE_KEYS: "false"
+      DISABLE_ANONYMOUS_TRACKING: "true"
+      LLM: ${PRESENTON_LLM:-ollama}
+      OLLAMA_URL: ${PRESENTON_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${PRESENTON_OLLAMA_MODEL:-llama3.2:3b}
+    volumes:
+      - presenton_data:/app_data
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    restart: unless-stopped
+
+  opentutor_redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - opentutor_redis_data:/data
+    restart: unless-stopped
+
+  opentutor_api:
+    build:
+      context: https://github.com/zijinz456/OpenTutor.git#47c23db3785ff8cb5e84a50968f16373074dc819:apps/api
+      dockerfile: Dockerfile
+      args:
+        PYTHON_REQUIREMENTS: requirements-core.txt
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////app/data/opentutor.db
+      REDIS_URL: redis://opentutor_redis:6379/0
+      AUTH_ENABLED: "true"
+      JWT_SECRET_KEY: ${OPENTUTOR_JWT_SECRET_KEY:?Set OPENTUTOR_JWT_SECRET_KEY to a random value of at least 32 characters}
+      DEPLOYMENT_MODE: single_user
+      LLM_PROVIDER: ${OPENTUTOR_LLM_PROVIDER:-ollama}
+      LLM_MODEL: ${OPENTUTOR_LLM_MODEL:-llama3.2:3b}
+      OLLAMA_BASE_URL: ${OPENTUTOR_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      LLM_REQUIRED: "true"
+      APP_AUTO_CREATE_TABLES: "true"
+      APP_AUTO_SEED_SYSTEM: "true"
+      APP_RUN_SCHEDULER: "false"
+      APP_RUN_ACTIVITY_ENGINE: "false"
+      CODE_SANDBOX_BACKEND: "container"
+      CODE_SANDBOX_RUNTIME: docker
+      CODE_SANDBOX_IMAGE: python:3.11-alpine
+      ALLOW_INSECURE_PROCESS_SANDBOX: "false"
+      CORS_ORIGINS: http://localhost:3001
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - opentutor_data:/app/data
+      - opentutor_uploads:/app/uploads
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      - opentutor_redis
+    restart: unless-stopped
+
+volumes:
+  surreal_data:
+  open_notebook_data:
+  presenton_data:
+  opentutor_redis_data:
+  opentutor_data:
+  opentutor_uploads:

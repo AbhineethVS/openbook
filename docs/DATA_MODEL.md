@@ -51,7 +51,7 @@ We do **not** mirror full notebook content into Postgres.
 - `id` (uuid, PK)
 - `user_id`
 - `on_notebook_id` (owned)
-- `tool` (`gamma` | `quizgecko` | `sarvam` | …)
+- `tool` (`presenton` | `opentutor` | `sarvam` | …)
 - `status` (`queued` | `running` | `succeeded` | `failed` | `cancelled`)
 - `request_meta` (jsonb; non-secret params)
 - `result_meta` (jsonb; external ids/URLs)
@@ -60,7 +60,7 @@ We do **not** mirror full notebook content into Postgres.
 
 Jobs are listed only for the owning `user_id`.
 
-## Open Notebook resources (external ids)
+## External service resources (opaque ids)
 
 Treat these as opaque strings; never invent ownership from naming conventions.
 
@@ -73,6 +73,11 @@ Treat these as opaque strings; never invent ownership from naming conventions.
 | Command (async) | `command:…` | Only poll if tied to an owned create operation |
 
 Exact id prefixes: confirm against live ON `/docs` and responses — do not hardcode assumptions in product logic without verification.
+
+Presenton and OpenTutor may return their own resource ids. Store those only in
+the owning `generation_jobs.result_meta` until a dedicated ACL-backed resource
+table is justified. The BFF must use the job's `user_id` and `on_notebook_id` to
+authorize result access; an upstream service id is never authorization.
 
 ## Ownership rules
 

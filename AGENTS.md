@@ -4,7 +4,7 @@ North star for Cursor (and human) agents working in this repository.
 
 ## Product in one sentence
 
-Openbook is a custom multi-tenant study workspace: **unmodified Open Notebook** for RAG/chat, **our BFF + Postgres ACL** for authz/secrets/orchestration, **Clerk** for auth, **specialized tools** (Gamma, Quizgecko, …) for outputs.
+Openbook is a custom multi-tenant study workspace: **unmodified Open Notebook** for RAG/chat, **our BFF + Postgres ACL** for authz/secrets/orchestration, **Clerk** for auth, and self-hosted specialized tools (**Presenton**, **OpenTutor**, …) for outputs.
 
 ## Read order (before coding)
 
@@ -17,6 +17,8 @@ Openbook is a custom multi-tenant study workspace: **unmodified Open Notebook** 
 
 - **Do not** modify Open Notebook, SurrealDB schema for product features, LangGraph graphs, or Surreal Commands.
 - **Do not** call Open Notebook from the browser or put `OPEN_NOTEBOOK_PASSWORD` in client env.
+- **Do not** call Presenton or OpenTutor from the browser, publish their Compose ports, or expose their operator UIs.
+- **Do not** set OpenTutor `AUTH_ENABLED=false`; its `JWT_SECRET_KEY` must be a strong secret.
 - **Do not** implement a generic pass-through proxy to Open Notebook.
 - **Do not** use ON global list endpoints (`GET /notebooks`, unfiltered `GET /sources`) for user lists.
 - **Do not** expose `/credentials` or instance model-config mutation to end users.
@@ -33,7 +35,7 @@ Openbook is a custom multi-tenant study workspace: **unmodified Open Notebook** 
 
 ## Repo layout (current)
 
-Docs and agent OS only. Future app code: `apps/web/` (see STACK). Open Notebook is an **external** Docker dependency, not an editable subproject here.
+Docs and infrastructure configuration only. Future app code: `apps/web/` (see STACK). Open Notebook, Presenton, and OpenTutor are **external** Docker dependencies, not editable subprojects here.
 
 ## Skills
 

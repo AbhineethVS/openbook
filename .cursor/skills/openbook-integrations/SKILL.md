@@ -1,7 +1,7 @@
 ---
 name: openbook-integrations
 description: >-
-  Add an on-demand specialized tool (Gamma, Quizgecko, Sarvam, etc.) end-to-end
+  Add an on-demand specialized tool (Presenton, OpenTutor, Sarvam, etc.) end-to-end
   with ACL, jobs, and secrets. Use when wiring a new generation provider.
 disable-model-invocation: false
 ---
@@ -18,10 +18,11 @@ disable-model-invocation: false
 
 ## Intent
 
-User click → ACL → owned context from ON → tool API with server key → store job/result meta. Never auto-fire all tools.
+User click → ACL → owned context from ON → private service/tool API → store
+job/result meta. Never auto-fire all tools or expose upstream service ports.
 
 ## Fill in later
 
-- [ ] Gamma playbook
-- [ ] Quizgecko playbook
+- [ ] Presenton service-client playbook
+- [ ] OpenTutor service-client playbook
 - [ ] Job status UX + Inngest trigger pattern

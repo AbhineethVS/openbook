@@ -13,7 +13,7 @@ best-in-class AI tools generate outputs from that shared context — instead of
 one app trying to badly replicate every feature itself.
 
 Core principle: **LLM for intelligence, specialized tools for execution.**
-The product doesn't try to out-build Gamma at slides or Sarvam at voice — it
+The product doesn't try to out-build Presenton at slides or Sarvam at voice — it
 routes to them, with context flowing automatically instead of the user
 re-uploading/re-exporting between tools.
 
@@ -41,9 +41,9 @@ If a change requires touching those, stop and reconsider.
 
 | Output | Tool | Status |
 |---|---|---|
-| Presentations/slides | Gamma (API + MCP) | Confirmed; Gamma Pro required |
+| Presentations/slides | Presenton (self-hosted) | Private Docker service; BFF-only |
 | Voice (STT/TTS, audio overviews) | Sarvam / Deepgram | Confirmed |
-| Quizzes, flashcards, study notes | Quizgecko (API v2) | Confirmed; premium API plan |
+| Quizzes, flashcards, study notes | OpenTutor (self-hosted) | Private Docker service; upstream auth mandatory |
 | Web research beyond uploaded sources | Perplexity Sonar API | Confirmed; optional |
 | Charts/infographics fallback | LIDA (Microsoft, OSS) | Confirmed; free fallback |
 | Mind maps | Xmind (MCP/SDK) | **Unverified** |

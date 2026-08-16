@@ -10,6 +10,7 @@ ADRs capture **decisions that are expensive to reverse**. Product vision stays i
 | [0002](0002-bff-tenancy-ownership-gate.md) | Multi-user isolation via BFF ownership gate | Accepted |
 | [0003](0003-clerk-auth.md) | Clerk for authentication | Accepted |
 | [0004](0004-postgres-product-db.md) | Postgres as product DB (ACL, jobs) | Accepted |
+| [0005](0005-self-hosted-presentation-and-study-services.md) | Self-host Presenton and OpenTutor | Accepted |
 
 ## When to write an ADR
 

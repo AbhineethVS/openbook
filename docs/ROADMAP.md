@@ -25,8 +25,8 @@ This is ambition vs sequencing — not a commitment calendar.
 
 ## Phase 3 — Orchestration v1
 
-- Gamma presentations on demand
-- Quizgecko quizzes/flashcards on demand
+- Presenton presentations on demand through the private Docker network
+- OpenTutor notes/quizzes/flashcards on demand through the private Docker network
 - `generation_jobs` UI (status + open result)
 - Utility summarization with cheap fixed model
 
@@ -55,7 +55,7 @@ This is ambition vs sequencing — not a commitment calendar.
 - NotebookLM scraping
 - Obsidian graph
 - Tavus avatars
-- Building in-house slide/quiz engines when APIs exist
+- Building in-house slide/quiz engines instead of operating Presenton/OpenTutor
 
 ## Related
 

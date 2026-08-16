@@ -27,7 +27,8 @@ Students and researchers juggle PDFs, notes, chat, slides, quizzes, and audio ac
 
 **LLM for intelligence, specialized tools for execution.**
 
-Openbook does not try to out-build Gamma at slides or Sarvam at voice. It routes to them with context flowing automatically.
+Openbook does not try to out-build Presenton at slides or Sarvam at voice. It
+routes to specialized services with context flowing automatically.
 
 ## What we own vs what we reuse
 
@@ -35,14 +36,15 @@ Openbook does not try to out-build Gamma at slides or Sarvam at voice. It routes
 |---|---|
 | Product UX (custom Next.js) | Open Notebook (RAG, ingestion, chat, citations) |
 | Auth (Clerk) + multi-user tenancy | SurrealDB inside Open Notebook |
-| Orchestration to Gamma / Sarvam / Quizgecko / … | Their APIs for execution quality |
+| Orchestration to Presenton / OpenTutor / Sarvam / … | Their services for execution quality |
 | Product DB (Postgres): ACL, jobs, billing hooks | |
 
 ## v1 scope (ship)
 
 - Auth via Clerk
 - Notebooks / sources / chat via BFF → Open Notebook, with strict per-user ACL
-- On-demand generations: **Gamma** (presentations) and **Quizgecko** (quizzes/flashcards) at minimum; **Sarvam** voice if schedule allows
+- On-demand generations: **Presenton** (presentations) and **OpenTutor**
+  (notes/quizzes/flashcards) at minimum; **Sarvam** voice if schedule allows
 - Model choice on chat/research only; cheap fixed model for utility summarization into tools
 
 ## Explicitly later (not v1)

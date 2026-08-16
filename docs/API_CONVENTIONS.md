@@ -3,7 +3,8 @@
 ## Principles
 
 1. Browser calls **only** Openbook BFF routes under `/api/...`.
-2. BFF uses an **explicit allowlist** of Open Notebook operations — no generic path proxy.
+2. BFF uses an **explicit allowlist** of Open Notebook and self-hosted service
+   operations — no generic path proxy.
 3. Every user-data route: **Clerk session → ACL → then ON or tool**.
 4. Fail closed: missing ACL → **404**.
 
@@ -26,7 +27,7 @@
 | `/api/notebooks/[id]/sources` | Sources for an owned notebook |
 | `/api/notebooks/[id]/chat` | Sessions + execute for owned notebook |
 | `/api/sources/[id]` | Source by id after `source_acl` |
-| `/api/generations` | Create/list/get generation jobs |
+| `/api/generations` | Create/list/get owned Presenton/OpenTutor generation jobs |
 | `/api/health` | Liveness |
 
 Exact handlers appear when code starts; this doc defines the contract style.
@@ -72,6 +73,7 @@ Forbidden to expose:
 - `/credentials*`
 - Model default mutation for end users
 - Arbitrary `FETCH(onUrl + clientPath)`
+- Any arbitrary Presenton or OpenTutor path, upstream admin UI, or service port
 
 ## IDs in responses
 

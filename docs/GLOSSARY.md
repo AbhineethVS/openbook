@@ -13,13 +13,13 @@
 | **SurrealDB** | ON’s database (content, embeddings, graph relations) — not our user DB |
 | **Postgres** | Our product database (ACL, jobs, metadata) |
 | **Clerk** | Auth provider; issues user sessions / `user_id` |
-| **Generation job** | On-demand specialized-tool run (Gamma, Quizgecko, …) tracked in Postgres |
+| **Generation job** | On-demand specialized-service run (Presenton, OpenTutor, …) tracked in Postgres |
 | **Allowlist proxy** | BFF only calls pre-approved ON operations — never arbitrary paths |
 | **Shared password** | Single ON instance bearer secret; server-only; not end-user auth |
 | **404-not-403** | Unauthorized resource access returns Not Found to avoid ID oracle |
 | **Utility model** | Cheap fixed LLM used to prepare context for tools; not user-facing picker |
 | **ADR** | Architecture Decision Record under `docs/DECISIONS/` |
-| **Specialized tool** | External best-in-class API (Gamma, Sarvam, Quizgecko, …) |
+| **Specialized tool** | Purpose-built service used through the BFF (Presenton, OpenTutor, Sarvam, …) |
 | **ICP** | Ideal customer profile — see [`PRODUCT.md`](PRODUCT.md) |
 | **JTBD** | Jobs to be done |
 

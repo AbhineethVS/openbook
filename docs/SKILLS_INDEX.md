@@ -6,7 +6,7 @@ Project skills live under [`.cursor/skills/`](../.cursor/skills/). Bodies are **
 |---|---|---|---|
 | [`openbook-tenancy`](../.cursor/skills/openbook-tenancy/SKILL.md) | BFF routes, ACL, IDOR, cross-user bugs | Eng | Stub |
 | [`openbook-on-api`](../.cursor/skills/openbook-on-api/SKILL.md) | Integrating/discovering Open Notebook APIs | Eng | Stub |
-| [`openbook-integrations`](../.cursor/skills/openbook-integrations/SKILL.md) | Adding Gamma/Quizgecko/Sarvam/etc. | Eng | Stub |
+| [`openbook-integrations`](../.cursor/skills/openbook-integrations/SKILL.md) | Adding Presenton/OpenTutor/Sarvam/etc. | Eng | Stub |
 | [`openbook-adr`](../.cursor/skills/openbook-adr/SKILL.md) | Stack/tenancy/auth decisions | Eng | Stub |
 | [`openbook-pr-review`](../.cursor/skills/openbook-pr-review/SKILL.md) | PR / pre-merge review | Eng | Stub |
 

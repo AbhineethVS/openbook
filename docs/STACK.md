@@ -14,17 +14,23 @@ Changes to these choices require an ADR under [`DECISIONS/`](DECISIONS/).
 | BFF (v1) | Next.js Route Handlers | Secrets + ACL + allowlisted ON proxy + tool calls |
 | Auth | Clerk | Session → `user_id` for ACL |
 | Product DB | Postgres | ACL, jobs, product metadata |
-| Async jobs (when needed) | Inngest | Long-running Gamma/audio; not required on day 1 of coding |
+| Presentations | Presenton (self-hosted) | Private Docker service; BFF-only |
+| Study artifacts | OpenTutor (self-hosted) | Private FastAPI Docker service; auth mandatory |
+| Async jobs (when needed) | Inngest | Long-running Presenton/audio; not required on day 1 of coding |
 | Utility LLM | Cheap fixed provider model | Intermediate summaries for tools only |
 | Chat models | Via Open Notebook / Esperanto | User choice where it adds value |
-| Deploy UI/BFF | Vercel (or equivalent) | |
-| Deploy ON | Docker host | Surreal + API; FE optional/unused |
+| Deploy UI/BFF | Same Docker network as upstream services | Sole public ingress via reverse proxy |
+| Deploy knowledge + generation services | Docker host | Surreal, ON, Presenton, OpenTutor; upstream UIs unused |
 
 ## Why this combo
 
 - Open Notebook already solves RAG/ingestion/citations — we do not rebuild it.
+- Presenton and OpenTutor replace Gamma and Quizgecko with self-hosted services,
+  reducing per-user provider API dependency while retaining specialized output flows.
 - A BFF is mandatory: ON’s shared password and tool API keys must never reach the browser; multi-user isolation cannot live in ON.
 - Next.js keeps UI + BFF in one TypeScript product layer for v1.
+- A co-located BFF can reach non-published ON/Presenton/OpenTutor service ports;
+  a public serverless BFF cannot and is therefore not our deploy target.
 - Postgres is the right place for ACL/jobs/billing hooks; Surreal remains ON’s content store.
 - Clerk ships auth fast for a startup; Better Auth would be a deliberate ADR swap later if we need full self-host control.
 
@@ -51,9 +57,12 @@ AGENTS.md
 MASTERPLAN.md
 ```
 
-Open Notebook runs as an **external Docker dependency**, not as a git submodule we edit.
+Open Notebook, Presenton, and OpenTutor run as **external Docker dependencies**,
+not as git submodules we edit. The root [`../docker-compose.yml`](../docker-compose.yml)
+keeps them private; OpenTutor is built from a pinned upstream commit until it publishes
+an official image.
 
 ## Related
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md)
-- ADR-0001 … ADR-0004 in [`DECISIONS/`](DECISIONS/)
+- ADR-0001 … ADR-0005 in [`DECISIONS/`](DECISIONS/)

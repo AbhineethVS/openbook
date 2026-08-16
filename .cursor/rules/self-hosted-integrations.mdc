@@ -1,0 +1,16 @@
+---
+description: Presenton and OpenTutor private-service boundary
+alwaysApply: true
+---
+
+# Self-hosted integrations
+
+- Presenton and OpenTutor are external, unmodified Docker services; do not vendor
+  or modify their upstream code for Openbook features.
+- Browser access is forbidden. BFF calls use private Compose service DNS only;
+  do not publish their ports or proxy arbitrary upstream paths.
+- Before every service call: Clerk session → Postgres ACL → allowlisted operation.
+- OpenTutor must run with `AUTH_ENABLED=true` and a strong `JWT_SECRET_KEY`;
+  its upstream auth is defense in depth, not Openbook tenancy.
+- Presenton's ChatGPT sign-in is not an Openbook BFF auth strategy.
+- Canonical: `docs/INTEGRATIONS.md`, `docs/SECURITY.md`, ADR-0005.
