@@ -15,8 +15,9 @@ Canonical docs for **Openbook**. Vision: [`../MASTERPLAN.md`](../MASTERPLAN.md).
 | [INTEGRATIONS.md](INTEGRATIONS.md) | Specialized tools |
 | [SECURITY.md](SECURITY.md) | Security model |
 | [ROADMAP.md](ROADMAP.md) | Phased delivery |
+| [IMPLEMENTATION_PHASE1.md](IMPLEMENTATION_PHASE1.md) | Phase 1 build plan (milestones + acceptance) |
 | [GLOSSARY.md](GLOSSARY.md) | Terms |
-| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Cursor skill stubs |
+| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Cursor skills index |
 | [DECISIONS/](DECISIONS/) | ADRs |
 
 ## Runbooks

@@ -13,8 +13,8 @@ Changes to these choices require an ADR under [`DECISIONS/`](DECISIONS/).
 | Styling | Tailwind + own design system | Do not clone ON’s shadcn UI |
 | BFF (v1) | Next.js Route Handlers | Secrets + ACL + allowlisted ON proxy + tool calls |
 | Auth | Clerk | Session → `user_id` for ACL |
-| Product DB | Postgres | ACL, jobs, product metadata |
-| Presentations | Presenton (self-hosted) | Private Docker service; BFF-only |
+| Product DB | Postgres + **Drizzle** (Phase 1) | ACL, jobs, product metadata |
+| Presentations | Presenton (self-hosted) | Private Docker; default LLM **Claude (Anthropic)** |
 | Study artifacts | OpenTutor (self-hosted) | Private FastAPI Docker service; auth mandatory |
 | Async jobs (when needed) | Inngest | Long-running Presenton/audio; not required on day 1 of coding |
 | Utility LLM | Cheap fixed provider model | Intermediate summaries for tools only |

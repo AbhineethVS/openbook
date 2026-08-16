@@ -41,7 +41,7 @@ If a change requires touching those, stop and reconsider.
 
 | Output | Tool | Status |
 |---|---|---|
-| Presentations/slides | Presenton (self-hosted) | Private Docker service; BFF-only |
+| Presentations/slides | Presenton (self-hosted) | Private Docker; default LLM Claude (Anthropic) |
 | Voice (STT/TTS, audio overviews) | Sarvam / Deepgram | Confirmed |
 | Quizzes, flashcards, study notes | OpenTutor (self-hosted) | Private Docker service; upstream auth mandatory |
 | Web research beyond uploaded sources | Perplexity Sonar API | Confirmed; optional |

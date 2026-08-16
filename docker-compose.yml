@@ -45,7 +45,11 @@ services:
       AUTH_OVERRIDE_FROM_ENV: "false"
       CAN_CHANGE_KEYS: "false"
       DISABLE_ANONYMOUS_TRACKING: "true"
-      LLM: ${PRESENTON_LLM:-ollama}
+      # Default: Claude for presentation narrative/structure. Override via .env.
+      LLM: ${PRESENTON_LLM:-anthropic}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env for Presenton}
+      ANTHROPIC_MODEL: ${PRESENTON_ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      # Optional local fallback (set PRESENTON_LLM=ollama and provide Ollama on host):
       OLLAMA_URL: ${PRESENTON_OLLAMA_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${PRESENTON_OLLAMA_MODEL:-llama3.2:3b}
     volumes:

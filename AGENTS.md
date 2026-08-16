@@ -39,7 +39,10 @@ Docs and infrastructure configuration only. Future app code: `apps/web/` (see ST
 
 ## Skills
 
-Project skill stubs live in `.cursor/skills/` — see [`docs/SKILLS_INDEX.md`](docs/SKILLS_INDEX.md). Flesh out later; still follow this file and `.cursor/rules/`.
+- Product stubs: `.cursor/skills/` (tenancy, ON, integrations, ADR, PR review)
+- Stack skills: `.agents/skills/` (Next, React, TanStack Query, Clerk, web guidelines)
+
+See [`docs/SKILLS_INDEX.md`](docs/SKILLS_INDEX.md). Prefer product skills for Openbook boundaries; use stack skills when writing `apps/web` code.
 
 ## When unsure
 

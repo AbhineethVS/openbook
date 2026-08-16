@@ -10,8 +10,10 @@ This is ambition vs sequencing — not a commitment calendar.
 
 ## Phase 1 — Skeleton product
 
+**Detailed plan:** [`IMPLEMENTATION_PHASE1.md`](IMPLEMENTATION_PHASE1.md)
+
 - Next.js app + Clerk
-- Postgres + `notebook_acl` (and child ACLs)
+- Postgres + Drizzle + `notebook_acl` (and child ACLs)
 - Allowlisted BFF proxy for notebooks / sources / chat
 - Local Open Notebook via Docker Compose
 - Prove: User A cannot read User B’s notebook by id

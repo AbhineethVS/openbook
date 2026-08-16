@@ -41,14 +41,17 @@ sequenceDiagram
 
 ### Presenton
 
-- Self-hosted presentation-generation service; supports hosted and local model
-  providers including Ollama.
+- Self-hosted presentation-generation service; supports Anthropic, OpenAI, Google,
+  Ollama, and others.
+- **Default LLM: Anthropic (Claude)** for slide narrative/structure (`PRESENTON_LLM=anthropic`).
+  GPT (`openai`) and local Ollama remain supported via env override.
 - Runs as a private Compose service. Presenton's own authentication is configured
   at first boot; its UI and ChatGPT sign-in flow are never exposed through Openbook.
 - Before adding the BFF client, verify its live REST/OpenAPI auth mechanism. Use a
   server-side service credential, not an end user's browser session.
 - Store each presentation's service id / result URL in `generation_jobs.result_meta`
   and scope every read or mutation through the owning `user_id`.
+- Product UI for Presenton is **Phase 3** — Phase 1 only needs Compose + API key ready.
 
 ### OpenTutor
 
@@ -88,6 +91,7 @@ sequenceDiagram
 | Secret | Where |
 |---|---|
 | Presenton administrator / service credential | Compose secret store + BFF only |
+| `ANTHROPIC_API_KEY` (Presenton default) | Presenton container / secret store |
 | `OPENTUTOR_JWT_SECRET_KEY` | OpenTutor container only; at least 32 characters |
 | `SARVAM_API_KEY` / Deepgram | BFF env |
 | `PERPLEXITY_API_KEY` | BFF env (later) |

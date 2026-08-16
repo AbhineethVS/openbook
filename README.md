@@ -18,6 +18,10 @@ Study/research workspace: sources in one place, specialized AI tools for outputs
 2. Browser never talks to Open Notebook; BFF owns the shared password and tool keys.
 3. Multi-user isolation = Postgres ACL ownership gate ([`docs/TENANCY.md`](docs/TENANCY.md)).
 
+## Build next
+
+Phase 1 plan: [`docs/IMPLEMENTATION_PHASE1.md`](docs/IMPLEMENTATION_PHASE1.md)
+
 ## Repo map
 
 ```
